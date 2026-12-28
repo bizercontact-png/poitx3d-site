@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f8f8" />
+    <meta name="description" content="Sign in or create your POITX 3D account." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Account access — POITX 3D</title>
+    <link rel="icon" type="image/png" href="./poitx-mark.svg" />
+    <link rel="preload" href="./poitx-mark.svg" as="image" type="image/png" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="auth-layout">
+        <aside class="brand-panel" aria-label="POITX 3D">
+          <div class="brand-panel-top">
+            <a class="brand-lockup" href="./" aria-label="POITX 3D home">
+              <img src="./poitx-mark.svg" alt="" width="42" height="50" />
+              <span>POITX <b>3D</b></span>
+            </a>
+            <span class="brand-edition">DESIGN INTELLIGENCE</span>
+          </div>
+          <div class="brand-message">
+            <p class="brand-kicker"><span></span><span data-i18n="kicker">A NEW DIMENSION OF DESIGN</span></p>
+            <h1><span data-i18n="brandTitleOne">Think beyond</span><br /><em data-i18n="brandTitleTwo">the ordinary.</em></h1>
+            <p data-i18n="brandDescription">A more considered way to turn ideas into precise, editable three-dimensional forms.</p>
+          </div>
+          <div class="brand-panel-bottom">
+            <div class="coordinate-mark" aria-hidden="true">
+              <span class="coordinate-line coordinate-line-x"></span>
+              <span class="coordinate-line coordinate-line-y"></span>
+              <span class="coordinate-line coordinate-line-z"></span>
+              <i class="coordinate-origin"></i>
+            </div>
+            <span data-i18n="brandFooter">SHAPING WHAT COMES NEXT</span>
+            <span class="brand-version">POITX / 001</span>
+          </div>
+        </aside>
+
+        <section class="form-panel">
+          <header class="form-topbar">
+            <a class="mobile-brand" href="./" aria-label="POITX 3D home"><img src="./poitx-mark.svg" alt="" /><span>POITX <b>3D</b></span></a>
+            <div class="topbar-actions">
+              <button class="utility-button language-toggle" id="language-toggle" type="button" aria-label="Switch language">فا</button>
+              <button class="utility-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="auth-content">
+            <section class="auth-card" id="auth-view" aria-labelledby="form-title">
+              <div class="card-heading">
+                <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="authEyebrow">YOUR CREATIVE WORKSPACE</span></p>
+                <h2 id="form-title" data-i18n="signInTitle">Welcome back.</h2>
+                <p id="form-description" class="form-description" data-i18n="signInDescription">Sign in to continue to your POITX 3D workspace.</p>
+              </div>
+
+              <div class="mode-switch" role="tablist" aria-label="Account access">
+                <button id="mode-signin" class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-i18n="signInTab">Sign in</button>
+                <button id="mode-signup" class="mode-tab" type="button" role="tab" aria-selected="false" data-i18n="createTab">Create account</button>
+              </div>
+
+              <div class="config-notice" id="config-notice" role="status" hidden>
+                <span class="notice-icon" aria-hidden="true">i</span>
+                <p data-i18n="configNotice">Authentication is not connected yet. Add the Firebase web app settings to enable account access.</p>
+              </div>
+
+              <button class="google-button" id="google-button" type="button">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" transform="translate(2 2) scale(.92)"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 38.05 46.98 31.95 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19Z" transform="translate(2 2) scale(.92)"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.44-4.87 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" transform="translate(2 2) scale(.92)"/></svg>
+                <span data-i18n="continueGoogle">Continue with Google</span>
+              </button>
+
+              <div class="separator"><span data-i18n="orEmail">OR CONTINUE WITH EMAIL</span></div>
+
+              <form id="auth-form" novalidate>
+                <div class="field" id="name-field" hidden>
+                  <label for="display-name" data-i18n="nameLabel">Your name</label>
+                  <input id="display-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Alex Morgan" data-i18n-placeholder="namePlaceholder" />
+                </div>
+                <div class="field">
+                  <label for="email" data-i18n="emailLabel">Email address</label>
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com" />
+                </div>
+                <div class="field">
+                  <div class="field-heading"><label for="password" data-i18n="passwordLabel">Password</label><button class="text-button" id="forgot-button" type="button" data-i18n="forgotPassword">Forgot password?</button></div>
+                  <div class="password-wrap">
+                    <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="••••••••" />
+                    <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+                  </div>
+                  <p class="field-hint" id="password-hint" data-i18n="passwordHint">Use at least 8 characters.</p>
+                </div>
+                <div class="field" id="confirm-field" hidden>
+                  <label for="confirm-password" data-i18n="confirmLabel">Confirm password</label>
+                  <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="••••••••" />
+                </div>
+                <button class="submit-button" id="submit-button" type="submit"><span id="submit-label" data-i18n="signInButton">Sign in</span><span aria-hidden="true">↗</span></button>
+              </form>
+
+              <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+              <p class="auth-footnote" data-i18n="authFootnote">Your password is handled by Firebase Authentication and is never stored in POITX 3D.</p>
+            </section>
+
+            <section class="session-card" id="session-view" aria-live="polite" hidden>
+              <div class="session-icon" id="session-icon" aria-hidden="true">✓</div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="accountStatus">ACCOUNT STATUS</span></p>
+              <h2 id="session-title" data-i18n="signedInTitle">You're signed in.</h2>
+              <p class="form-description" id="session-description" data-i18n="signedInDescription">Your POITX 3D identity is ready.</p>
+              <div class="account-details">
+                <span class="account-avatar" id="account-avatar">P</span>
+                <div><strong id="account-name">POITX Member</strong><span id="account-email"></span></div>
+              </div>
+              <div class="verification-panel" id="verification-panel" hidden>
+                <strong data-i18n="verifyTitle">Verify your email address</strong>
+                <p data-i18n="verifyDescription">We sent a verification link to your inbox. Confirm it before using protected workspace features.</p>
+                <button class="outline-button" id="resend-button" type="button" data-i18n="resendVerification">Resend verification email</button>
+                <button class="text-button refresh-button" id="refresh-button" type="button" data-i18n="refreshVerification">I've verified my email</button>
+              </div>
+              <div class="workspace-note" id="workspace-note">
+                <span class="workspace-note-dot"></span>
+                <span data-i18n="workspaceComing">Your account is ready. The 3D workspace is the next product milestone.</span>
+              </div>
+              <p class="status-message" id="session-message" role="status" aria-live="polite"></p>
+              <button class="signout-button" id="signout-button" type="button" data-i18n="signOut">Sign out</button>
+            </section>
+          </div>
+
+          <footer class="form-footer">
+            <span>© <span id="year"></span> POITX 3D</span>
+            <span data-i18n="footerSecurity">SECURE ACCOUNT ACCESS</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -5,10 +5,10 @@ type Scene = "object" | "architecture" | "product";
 
 const strings: Record<Locale, Record<string, string>> = {
   en: {
-    navVision:"Vision",navCapabilities:"Capabilities",navProcess:"How it works",navAccount:"Project status",
+    navVision:"Vision",navCapabilities:"Capabilities",navProcess:"How it works",navAccount:"Create account",
     heroEyebrow:"A NEW DIMENSION OF CREATION",heroTitleTop:"Ideas become",heroTitleBottom:"dimensions.",
     heroDescription:"A new approach to 3D creation is taking shape. POITX 3D is being built to help turn clear ideas into thoughtful, editable three-dimensional forms.",
-    heroPrimary:"Explore the vision",heroSecondary:"See the workflow",heroMeta:"FROM LANGUAGE TO FORM · PRODUCT IN DEVELOPMENT",
+    heroPrimary:"Explore the vision",heroSecondary:"Create account",heroMeta:"FROM LANGUAGE TO FORM · PRODUCT IN DEVELOPMENT",
     previewLabel:"POITX / CONCEPT STUDIO",previewSubline:"A STUDY IN FORM",
     promptObject:"“An object shaped by light, balance and geometry.”",promptArchitecture:"“A calm architectural space built from clean geometry.”",promptProduct:"“A minimal product concept with a precise silhouette.”",
     sceneObject:"Object",sceneArchitecture:"Space",sceneProduct:"Product",previewFootnote:"VISUAL DIRECTION · NOT A LIVE GENERATOR",
@@ -23,13 +23,13 @@ const strings: Record<Locale, Record<string, string>> = {
     stepThreeTitle:"Refine",stepThreeText:"Review the result, adjust what matters and keep developing the design.",
     closingKicker:"THE NEXT DIMENSION STARTS WITH AN IDEA",closingTitle:"Think it.\nThen give it form.",
     closingText:"POITX 3D is in development. Follow the project as the foundations of the creative workspace take shape.",
-    closingButton:"Explore the workflow",footerNote:"A new dimension of creation."
+    closingButton:"Create account",footerNote:"A new dimension of creation."
   },
   fa: {
-    navVision:"چشم‌انداز",navCapabilities:"قابلیت‌ها",navProcess:"روند کار",navAccount:"وضعیت پروژه",
+    navVision:"چشم‌انداز",navCapabilities:"قابلیت‌ها",navProcess:"روند کار",navAccount:"ثبت‌نام",
     heroEyebrow:"بُعد تازه‌ای از آفرینش",heroTitleTop:"ایده‌ها به",heroTitleBottom:"بُعد تبدیل می‌شوند.",
     heroDescription:"رویکردی تازه به طراحی سه‌بعدی در حال شکل‌گیری است. POITX 3D با این هدف توسعه می‌یابد که ایده‌های روشن را به فرم‌های سه‌بعدی دقیق و قابل ویرایش تبدیل کند.",
-    heroPrimary:"مشاهده چشم‌انداز",heroSecondary:"مشاهده روند کار",heroMeta:"از زبان تا فرم · محصول در حال توسعه",
+    heroPrimary:"مشاهده چشم‌انداز",heroSecondary:"ثبت‌نام",heroMeta:"از زبان تا فرم · محصول در حال توسعه",
     previewLabel:"POITX / استودیوی مفهومی",previewSubline:"مطالعه فرم",
     promptObject:"«شیئی شکل‌گرفته از نور، تعادل و هندسه.»",promptArchitecture:"«فضایی معماری و آرام بر پایه هندسه‌ای شفاف.»",promptProduct:"«طرحی مینیمال از یک محصول با خطوط دقیق.»",
     sceneObject:"شیء",sceneArchitecture:"فضا",sceneProduct:"محصول",previewFootnote:"نمای مفهومی · نه مولد سه‌بعدی فعال",
@@ -44,7 +44,7 @@ const strings: Record<Locale, Record<string, string>> = {
     stepThreeTitle:"اصلاح",stepThreeText:"نتیجه را بررسی کن، بخش‌های مهم را تنظیم کن و طراحی را توسعه بده.",
     closingKicker:"بُعد بعدی با یک ایده آغاز می‌شود",closingTitle:"تصورش کن.\nبه آن فرم بده.",
     closingText:"POITX 3D در حال توسعه است. با شکل‌گیری پایه‌های این فضای خلاقانه، مسیر پروژه را دنبال کن.",
-    closingButton:"مشاهده روند کار",footerNote:"بُعد تازه‌ای از آفرینش."
+    closingButton:"ثبت‌نام",footerNote:"بُعد تازه‌ای از آفرینش."
   }
 };
 

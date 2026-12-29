@@ -1,180 +1,111 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080d10" />
-    <meta name="description" content="POITX 3D is shaping a more intuitive way to turn ideas into three-dimensional forms." />
-    <meta name="color-scheme" content="dark" />
-    <title>POITX 3D — Ideas into dimensions</title>
-    <link rel="icon" type="image/png" href="%BASE_URL%poitx-mark.svg" />
-    <link rel="preload" href="%BASE_URL%poitx-mark.svg" as="image" type="image/png" />
+    <meta name="theme-color" content="#080a0a" />
+    <meta name="description" content="POITX 3D is an AI-native design environment in development, built to turn structured ideas into editable geometry." />
+    <meta name="color-scheme" content="dark light" />
+    <title>POITX 3D — Ideas have dimensions</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%poitx-mark.svg" />
+    <link rel="preload" href="%BASE_URL%poitx-mark.svg" as="image" type="image/svg+xml" />
   </head>
   <body>
+    <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
     <div class="site-shell">
-      <header class="site-header">
-        <a class="site-brand" href="./" aria-label="POITX 3D home">
-          <img src="%BASE_URL%poitx-mark.svg" alt="" width="34" height="40" />
+      <header class="site-header" id="top">
+        <a class="brand-lockup" href="./" aria-label="POITX 3D home">
+          <img src="%BASE_URL%poitx-mark.svg" alt="" width="25" height="29" />
           <span>POITX <b>3D</b></span>
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-          <a href="#vision" data-i18n="navVision">Vision</a>
-          <a href="#capabilities" data-i18n="navCapabilities">Capabilities</a>
-          <a href="#process" data-i18n="navProcess">How it works</a>
+          <a href="#product" data-copy="navProduct">Product</a>
+          <a href="#method" data-copy="navMethod">Method</a>
         </nav>
         <div class="header-actions">
-          <button class="language-switch" id="language-toggle" type="button" aria-label="Switch language">فا</button>
-          <a class="header-login" href="./auth.html" data-i18n="navAccount">Account access</a>
-          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-            <span></span><span></span>
+          <button class="utility-button" id="language-toggle" type="button" aria-label="Switch language">فا</button>
+          <button class="utility-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           </button>
+          <a class="account-link" href="./auth.html" data-copy="account">Account</a>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
         </div>
       </header>
 
-      <main>
-        <section class="hero" id="vision">
+      <main id="main">
+        <section class="hero">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="pulse-dot"></span><span data-i18n="heroEyebrow">A NEW DIMENSION OF CREATION</span></p>
-            <h1><span data-i18n="heroTitleTop">Ideas become</span><br /><em data-i18n="heroTitleBottom">dimensions.</em></h1>
-            <p class="hero-description" data-i18n="heroDescription">A new approach to 3D creation is taking shape. POITX 3D is being built to help turn clear ideas into thoughtful, editable three-dimensional forms.</p>
+            <p class="eyebrow"><span class="eyebrow-mark"></span><span data-copy="eyebrow">POITX / GENERATIVE DESIGN</span><span class="status-tag" data-copy="status">IN DEVELOPMENT</span></p>
+            <h1><span data-copy="heroOne">Ideas have</span><br /><em data-copy="heroTwo">dimensions.</em></h1>
+            <p class="hero-description" data-copy="heroDescription">A prompt-led 3D design environment in development — built to translate structured intent into editable geometry.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#process"><span data-i18n="heroPrimary">Explore the vision</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-              <a class="button button-quiet" href="./auth.html"><span data-i18n="heroSecondary">Account access</span><span aria-hidden="true">→</span></a>
+              <a class="button button-primary" href="./auth.html"><span data-copy="heroAction">Create an account</span><span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#method"><span data-copy="heroSecondary">Explore the method</span><span aria-hidden="true">↓</span></a>
             </div>
-            <div class="hero-meta">
-              <span class="meta-line"></span>
-              <span data-i18n="heroMeta">FROM LANGUAGE TO FORM · PRODUCT IN DEVELOPMENT</span>
-            </div>
+            <div class="hero-footnote"><span>01</span><span data-copy="heroFootnote">FROM LANGUAGE TO GEOMETRY</span></div>
           </div>
 
-          <div class="hero-visual" aria-label="POITX 3D concept preview">
-            <div class="visual-topline"><span><i></i><span data-i18n="previewLabel">POITX / CONCEPT STUDIO</span></span><span>01 — 03</span></div>
-            <div class="visual-stage" id="visual-stage" data-scene="object">
-              <div class="stage-glow"></div>
-              <div class="stage-axis stage-axis-x"></div>
-              <div class="stage-axis stage-axis-y"></div>
-              <div class="stage-orbit stage-orbit-one"></div>
-              <div class="stage-orbit stage-orbit-two"></div>
-              <svg class="model-art" viewBox="0 0 560 440" role="img" aria-label="Abstract three-dimensional design study">
-                <defs>
-                  <linearGradient id="faceA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9fff4"/><stop offset="1" stop-color="#3ad7c8"/></linearGradient>
-                  <linearGradient id="faceB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aa99f"/><stop offset="1" stop-color="#103b42"/></linearGradient>
-                  <linearGradient id="faceC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4faaa8"/><stop offset="1" stop-color="#183238"/></linearGradient>
-                  <filter id="softShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
-                </defs>
-                <ellipse cx="284" cy="353" rx="120" ry="20" fill="#35d8c8" opacity=".16" filter="url(#softShadow)"/>
-                <g class="scene-model model-object">
-                  <path d="M280 88 392 153 390 282 278 347 166 282 168 153Z" fill="none" stroke="#7cf5e4" stroke-opacity=".22" stroke-width="1.2"/>
-                  <path d="m280 112 83 48-2 96-82 48-83-48 2-96Z" fill="url(#faceB)" stroke="#82f7e7" stroke-opacity=".7" stroke-width="1.5"/>
-                  <path d="m280 112 83 48-83 47-83-47Z" fill="url(#faceA)" stroke="#c1fff4" stroke-opacity=".75" stroke-width="1.2"/>
-                  <path d="m280 207 83-47-2 96-82 48Z" fill="#1c7674" stroke="#82f7e7" stroke-opacity=".72" stroke-width="1.2"/>
-                  <path d="m280 207-83-47 2 96 81 48Z" fill="url(#faceC)" stroke="#82f7e7" stroke-opacity=".7" stroke-width="1.2"/>
-                  <path d="m280 112 0 95m83-47-83 47-83-47m83 47v95" fill="none" stroke="#d7fff7" stroke-opacity=".66" stroke-width="1"/>
-                  <path d="m280 112 28 16-1 35-27 15-27-15 1-35Z" fill="none" stroke="#d2fff5" stroke-opacity=".8" stroke-width="1.1"/>
-                  <circle cx="280" cy="207" r="4" fill="#d7fff7"/>
-                </g>
-                <g class="scene-model model-architecture">
-                  <path d="M150 306 280 232 410 306 280 380Z" fill="#0c343a" stroke="#6be7dc" stroke-opacity=".6"/>
-                  <path d="M181 288V165l99-57v124Z" fill="#17605d" stroke="#80f1e2" stroke-width="1.4"/>
-                  <path d="m280 232 99-67v123l-99 69Z" fill="#12383d" stroke="#80f1e2" stroke-width="1.4"/>
-                  <path d="m181 165 99 57 99-57-99-57Z" fill="#49bfb0" fill-opacity=".72" stroke="#b3fff0" stroke-width="1.4"/>
-                  <path d="M213 183v87m34-67v87m66-56v91m34-112v91" stroke="#9af8e9" stroke-opacity=".75" stroke-width="2"/>
-                  <path d="m181 165 99 57v125m99-159-99 57-99-57" fill="none" stroke="#b9fff4" stroke-opacity=".55"/>
-                </g>
-                <g class="scene-model model-product">
-                  <path d="M193 168q87-72 174 0v118q-87 73-174 0Z" fill="#12545a" stroke="#7cf5e4" stroke-width="1.5"/>
-                  <ellipse cx="280" cy="168" rx="87" ry="38" fill="#4fc9bd" stroke="#b0fff1" stroke-width="1.5"/>
-                  <ellipse cx="280" cy="168" rx="50" ry="21" fill="#102b31" stroke="#a9fff0" stroke-opacity=".7" stroke-width="1.2"/>
-                  <path d="M193 226q87 73 174 0M193 264q87 73 174 0" fill="none" stroke="#86f7e8" stroke-opacity=".62" stroke-width="1.2"/>
-                  <path d="M222 151q58-37 116 0" fill="none" stroke="#d4fff7" stroke-opacity=".7" stroke-width="2"/>
-                  <path d="M280 130v76" stroke="#d4fff7" stroke-opacity=".35" stroke-dasharray="3 7"/>
-                </g>
-              </svg>
-              <span class="stage-coordinate coordinate-a">X <b>024.8</b></span>
-              <span class="stage-coordinate coordinate-b">Y <b>108.2</b></span>
-              <span class="stage-coordinate coordinate-c">Z <b>064.0</b></span>
-              <div class="stage-corner stage-corner-top"></div><div class="stage-corner stage-corner-bottom"></div>
+          <div class="hero-visual" aria-label="POITX approved brand symbol">
+            <div class="visual-heading"><span data-copy="visualLabel">FORM STUDY</span><span>001 / 003</span></div>
+            <div class="symbol-stage">
+              <div class="stage-grid"></div>
+              <span class="stage-axis axis-x"></span><span class="stage-axis axis-y"></span>
+              <span class="stage-corner corner-tl"></span><span class="stage-corner corner-br"></span>
+              <img class="hero-symbol" src="%BASE_URL%poitx-mark.svg" alt="POITX geometric ribbon symbol" />
+              <span class="axis-label axis-label-x">X — 00.1</span>
+              <span class="axis-label axis-label-y">Y — 01.0</span>
             </div>
-            <div class="visual-caption">
-              <div><span class="caption-overline" data-i18n="previewSubline">A STUDY IN FORM</span><p id="demo-prompt" data-i18n="promptObject">“An object shaped by light, balance and geometry.”</p></div>
-              <div class="preview-controls" id="preview-controls" aria-label="Preview concept">
-                <button type="button" data-scene-choice="object" class="is-selected" aria-pressed="true" data-i18n="sceneObject">Object</button>
-                <button type="button" data-scene-choice="architecture" aria-pressed="false" data-i18n="sceneArchitecture">Space</button>
-                <button type="button" data-scene-choice="product" aria-pressed="false" data-i18n="sceneProduct">Product</button>
-              </div>
-            </div>
-            <div class="visual-footnote"><span><i></i><span data-i18n="previewFootnote">VISUAL DIRECTION · NOT A LIVE GENERATOR</span></span><span>POITX 3D © 2026</span></div>
+            <div class="visual-caption"><span data-copy="visualCaption">A MARK BUILT ON FORM</span><span>POITX 3D · 2026</span></div>
           </div>
         </section>
 
-        <div class="signal-strip" aria-label="Product principles">
-          <span data-i18n="signalOne">PROMPT-LED THINKING</span><b></b>
-          <span data-i18n="signalTwo">EDITABLE BY DESIGN</span><b></b>
-          <span data-i18n="signalThree">BUILT FOR ITERATION</span>
-          <span class="signal-index">P / 3D</span>
+        <div class="principle-line" aria-label="Product principles">
+          <span data-copy="principleOne">STRUCTURED INPUT</span><i></i>
+          <span data-copy="principleTwo">EDITABLE OUTPUT</span><i></i>
+          <span data-copy="principleThree">PRECISE ITERATION</span>
         </div>
 
-        <section class="section capabilities-section" id="capabilities">
-          <div class="section-heading reveal">
-            <div><p class="section-kicker" data-i18n="capKicker">THE PRODUCT DIRECTION</p><h2 data-i18n="capTitle">Creation should feel<br /><em>more natural.</em></h2></div>
-            <p data-i18n="capIntro">The ambition is not simply to make 3D models. It is to make the distance between an idea and a useful 3D starting point feel smaller.</p>
+        <section class="product-section" id="product">
+          <div class="section-index"><span>01</span><span data-copy="productKicker">THE PRODUCT</span></div>
+          <div class="product-copy">
+            <h2 data-copy="productTitle">Less friction<br /><em>between idea and form.</em></h2>
+            <p data-copy="productDescription">POITX 3D is being designed around a simple premise: describing what you want should be a meaningful starting point for creating it. The goal is not to hide the geometry, but to make the path into it more direct.</p>
           </div>
-          <div class="capability-grid">
-            <article class="capability-card reveal">
-              <span class="card-number">01 / INPUT</span>
-              <div class="capability-icon icon-prompt" aria-hidden="true"><span>“</span><i></i><i></i><i></i></div>
-              <h3 data-i18n="capOneTitle">Start with language</h3>
-              <p data-i18n="capOneText">Describe what you imagine in clear, structured words. The intended experience begins with your idea—not a blank grid.</p>
-              <span class="card-index">01</span>
-            </article>
-            <article class="capability-card reveal">
-              <span class="card-number">02 / FORM</span>
-              <div class="capability-icon icon-form" aria-hidden="true"><span></span><span></span><span></span></div>
-              <h3 data-i18n="capTwoTitle">Think in dimensions</h3>
-              <p data-i18n="capTwoText">Explore shape, proportion and spatial relationships through a visual language designed around three dimensions.</p>
-              <span class="card-index">02</span>
-            </article>
-            <article class="capability-card reveal">
-              <span class="card-number">03 / CONTROL</span>
-              <div class="capability-icon icon-control" aria-hidden="true"><span></span><i></i></div>
-              <h3 data-i18n="capThreeTitle">Keep room to refine</h3>
-              <p data-i18n="capThreeText">The goal is useful creative control: a starting form that can be inspected, adjusted and developed further.</p>
-              <span class="card-index">03</span>
-            </article>
+          <div class="product-spec">
+            <div><span data-copy="specInput">INPUT</span><strong data-copy="specInputValue">Structured description</strong></div>
+            <div><span data-copy="specProcess">PROCESS</span><strong data-copy="specProcessValue">Intent → geometry</strong></div>
+            <div><span data-copy="specOutput">OUTPUT</span><strong data-copy="specOutputValue">Editable 3D form</strong></div>
           </div>
         </section>
 
-        <section class="process-section" id="process">
-          <div class="process-inner">
-            <div class="process-heading reveal">
-              <p class="section-kicker" data-i18n="processKicker">THE INTENDED WORKFLOW</p>
-              <h2 data-i18n="processTitle">A simple path<br /><em>from thought to form.</em></h2>
-              <p data-i18n="processIntro">This is the experience POITX 3D is being designed toward. The interactive 3D workspace is still in development.</p>
-            </div>
-            <div class="process-steps">
-              <article class="process-step reveal"><span class="step-index">01</span><div><h3 data-i18n="stepOneTitle">Describe</h3><p data-i18n="stepOneText">Put the idea into words. Add purpose, proportions and the details that matter.</p></div><span class="step-symbol">↗</span></article>
-              <article class="process-step reveal"><span class="step-index">02</span><div><h3 data-i18n="stepTwoTitle">Shape</h3><p data-i18n="stepTwoText">Translate intent into a visual direction and a clear three-dimensional structure.</p></div><span class="step-symbol">◇</span></article>
-              <article class="process-step reveal"><span class="step-index">03</span><div><h3 data-i18n="stepThreeTitle">Refine</h3><p data-i18n="stepThreeText">Review the result, adjust what matters and keep developing the design.</p></div><span class="step-symbol">⌁</span></article>
-            </div>
+        <section class="method-section" id="method">
+          <div class="section-index"><span>02</span><span data-copy="methodKicker">THE METHOD</span></div>
+          <div class="method-heading">
+            <h2 data-copy="methodTitle">A disciplined path<br /><em>from prompt to model.</em></h2>
+            <p data-copy="methodDescription">Three deliberate stages. Each one reduces ambiguity before the next begins.</p>
+          </div>
+          <div class="method-list">
+            <article class="method-step"><span class="step-number">01</span><div><h3 data-copy="stepOneTitle">Specify</h3><p data-copy="stepOneText">Define purpose, dimensions, constraints and the details that determine the result.</p></div><span class="step-code">INPUT / INTENT</span></article>
+            <article class="method-step"><span class="step-number">02</span><div><h3 data-copy="stepTwoTitle">Construct</h3><p data-copy="stepTwoText">Translate the description into a coherent spatial structure, not a vague visual guess.</p></div><span class="step-code">PROCESS / FORM</span></article>
+            <article class="method-step"><span class="step-number">03</span><div><h3 data-copy="stepThreeTitle">Refine</h3><p data-copy="stepThreeText">Inspect the geometry, adjust its parameters and develop the model through iteration.</p></div><span class="step-code">OUTPUT / CONTROL</span></article>
           </div>
         </section>
 
-        <section class="closing-section reveal">
-          <div class="closing-orbit" aria-hidden="true"><span></span><i></i></div>
-          <p class="section-kicker" data-i18n="closingKicker">THE NEXT DIMENSION STARTS WITH AN IDEA</p>
-          <h2 data-i18n="closingTitle">Think it.<br /><em>Then give it form.</em></h2>
-          <p data-i18n="closingText">POITX 3D is in development. Follow the project as the foundations of the creative workspace take shape.</p>
-          <a class="button button-primary" href="./auth.html"><span data-i18n="closingButton">Visit account access</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+        <section class="closing-section">
+          <p class="eyebrow"><span class="eyebrow-mark"></span><span data-copy="closingKicker">THE NEXT DIMENSION STARTS HERE</span></p>
+          <h2 data-copy="closingTitle">Think clearly.<br /><em>Build precisely.</em></h2>
+          <p data-copy="closingDescription">The POITX 3D workspace is in development. Create an account to establish your place in the product.</p>
+          <a class="button button-primary" href="./auth.html"><span data-copy="closingAction">Enter POITX</span><span aria-hidden="true">↗</span></a>
         </section>
       </main>
 
       <footer class="site-footer">
-        <a class="site-brand footer-brand" href="./" aria-label="POITX 3D home"><img src="%BASE_URL%poitx-mark.svg" alt="" width="29" height="34" /><span>POITX <b>3D</b></span></a>
-        <span class="footer-note" data-i18n="footerNote">A new dimension of creation.</span>
+        <a class="brand-lockup footer-brand" href="./" aria-label="POITX 3D home"><img src="%BASE_URL%poitx-mark.svg" alt="" width="19" height="22" /><span>POITX <b>3D</b></span></a>
+        <span class="footer-note" data-copy="footerNote">Ideas have dimensions.</span>
         <span class="footer-copy">© <span id="year"></span> POITX 3D</span>
-        <a class="footer-top" href="#top" aria-label="Back to top">↑</a>
+        <a class="back-top" href="#top" aria-label="Back to top">↑</a>
       </footer>
     </div>
-    <script type="module" src="/src/home.ts"></script>
+    <script type="module" src="./src/home.ts"></script>
   </body>
 </html>

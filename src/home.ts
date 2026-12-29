@@ -24,7 +24,7 @@ function drawCurve(points:[number,number,number][],opacity:number,highlight:bool
   const path=document.createElementNS(NS,"path");
   path.setAttribute("d",points.map(([x,y],i)=>`${i===0?"M":"L"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" "));
   path.setAttribute("fill","none");
-  path.setAttribute("stroke",highlight?"#078b79":"#83978e");
+  path.setAttribute("stroke",highlight?"#111111":"#858585");
   path.setAttribute("stroke-width",highlight?"2.1":"1.25");
   path.setAttribute("stroke-opacity",opacity.toFixed(2));
   mesh.append(path);

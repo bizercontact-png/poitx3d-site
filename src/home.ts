@@ -1,117 +1,102 @@
 import "./home.css";
 
 type Locale = "en" | "fa";
-type Scene = "object" | "architecture" | "product";
+type Theme = "dark" | "light";
 
-const strings: Record<Locale, Record<string, string>> = {
+const copy: Record<Locale, Record<string, string>> = {
   en: {
-    navVision:"Vision",navCapabilities:"Capabilities",navProcess:"How it works",navAccount:"Create account",
-    heroEyebrow:"A NEW DIMENSION OF CREATION",heroTitleTop:"Ideas become",heroTitleBottom:"dimensions.",
-    heroDescription:"A new approach to 3D creation is taking shape. POITX 3D is being built to help turn clear ideas into thoughtful, editable three-dimensional forms.",
-    heroPrimary:"Explore the vision",heroSecondary:"Create account",heroMeta:"FROM LANGUAGE TO FORM · PRODUCT IN DEVELOPMENT",
-    previewLabel:"POITX / CONCEPT STUDIO",previewSubline:"A STUDY IN FORM",
-    promptObject:"“An object shaped by light, balance and geometry.”",promptArchitecture:"“A calm architectural space built from clean geometry.”",promptProduct:"“A minimal product concept with a precise silhouette.”",
-    sceneObject:"Object",sceneArchitecture:"Space",sceneProduct:"Product",previewFootnote:"VISUAL DIRECTION · NOT A LIVE GENERATOR",
-    signalOne:"PROMPT-LED THINKING",signalTwo:"EDITABLE BY DESIGN",signalThree:"BUILT FOR ITERATION",
-    capKicker:"THE PRODUCT DIRECTION",capTitle:"Creation should feel\nmore natural.",capIntro:"The ambition is not simply to make 3D models. It is to make the distance between an idea and a useful 3D starting point feel smaller.",
-    capOneTitle:"Start with language",capOneText:"Describe what you imagine in clear, structured words. The intended experience begins with your idea—not a blank grid.",
-    capTwoTitle:"Think in dimensions",capTwoText:"Explore shape, proportion and spatial relationships through a visual language designed around three dimensions.",
-    capThreeTitle:"Keep room to refine",capThreeText:"The goal is useful creative control: a starting form that can be inspected, adjusted and developed further.",
-    processKicker:"THE INTENDED WORKFLOW",processTitle:"A simple path\nfrom thought to form.",processIntro:"This is the experience POITX 3D is being designed toward. The interactive 3D workspace is still in development.",
-    stepOneTitle:"Describe",stepOneText:"Put the idea into words. Add purpose, proportions and the details that matter.",
-    stepTwoTitle:"Shape",stepTwoText:"Translate intent into a visual direction and a clear three-dimensional structure.",
-    stepThreeTitle:"Refine",stepThreeText:"Review the result, adjust what matters and keep developing the design.",
-    closingKicker:"THE NEXT DIMENSION STARTS WITH AN IDEA",closingTitle:"Think it.\nThen give it form.",
-    closingText:"POITX 3D is in development. Follow the project as the foundations of the creative workspace take shape.",
-    closingButton:"Create account",footerNote:"A new dimension of creation."
+    skip:"Skip to content",navProduct:"Product",navMethod:"Method",account:"Account",
+    eyebrow:"POITX / GENERATIVE DESIGN",status:"IN DEVELOPMENT",heroOne:"Ideas have",heroTwo:"dimensions.",
+    heroDescription:"A prompt-led 3D design environment in development — built to translate structured intent into editable geometry.",
+    heroAction:"Create an account",heroSecondary:"Explore the method",heroFootnote:"FROM LANGUAGE TO GEOMETRY",
+    visualLabel:"FORM STUDY",visualCaption:"A MARK BUILT ON FORM",
+    principleOne:"STRUCTURED INPUT",principleTwo:"EDITABLE OUTPUT",principleThree:"PRECISE ITERATION",
+    productKicker:"THE PRODUCT",productTitle:"Less friction\nbetween idea and form.",
+    productDescription:"POITX 3D is being designed around a simple premise: describing what you want should be a meaningful starting point for creating it. The goal is not to hide the geometry, but to make the path into it more direct.",
+    specInput:"INPUT",specInputValue:"Structured description",specProcess:"PROCESS",specProcessValue:"Intent → geometry",specOutput:"OUTPUT",specOutputValue:"Editable 3D form",
+    methodKicker:"THE METHOD",methodTitle:"A disciplined path\nfrom prompt to model.",methodDescription:"Three deliberate stages. Each one reduces ambiguity before the next begins.",
+    stepOneTitle:"Specify",stepOneText:"Define purpose, dimensions, constraints and the details that determine the result.",
+    stepTwoTitle:"Construct",stepTwoText:"Translate the description into a coherent spatial structure, not a vague visual guess.",
+    stepThreeTitle:"Refine",stepThreeText:"Inspect the geometry, adjust its parameters and develop the model through iteration.",
+    closingKicker:"THE NEXT DIMENSION STARTS HERE",closingTitle:"Think clearly.\nBuild precisely.",
+    closingDescription:"The POITX 3D workspace is in development. Create an account to establish your place in the product.",
+    closingAction:"Enter POITX",footerNote:"Ideas have dimensions."
   },
   fa: {
-    navVision:"چشم‌انداز",navCapabilities:"قابلیت‌ها",navProcess:"روند کار",navAccount:"ثبت‌نام",
-    heroEyebrow:"بُعد تازه‌ای از آفرینش",heroTitleTop:"ایده‌ها به",heroTitleBottom:"بُعد تبدیل می‌شوند.",
-    heroDescription:"رویکردی تازه به طراحی سه‌بعدی در حال شکل‌گیری است. POITX 3D با این هدف توسعه می‌یابد که ایده‌های روشن را به فرم‌های سه‌بعدی دقیق و قابل ویرایش تبدیل کند.",
-    heroPrimary:"مشاهده چشم‌انداز",heroSecondary:"ثبت‌نام",heroMeta:"از زبان تا فرم · محصول در حال توسعه",
-    previewLabel:"POITX / استودیوی مفهومی",previewSubline:"مطالعه فرم",
-    promptObject:"«شیئی شکل‌گرفته از نور، تعادل و هندسه.»",promptArchitecture:"«فضایی معماری و آرام بر پایه هندسه‌ای شفاف.»",promptProduct:"«طرحی مینیمال از یک محصول با خطوط دقیق.»",
-    sceneObject:"شیء",sceneArchitecture:"فضا",sceneProduct:"محصول",previewFootnote:"نمای مفهومی · نه مولد سه‌بعدی فعال",
-    signalOne:"شروع با توصیف",signalTwo:"طراحی قابل ویرایش",signalThree:"ساخته‌شده برای اصلاح",
-    capKicker:"جهت‌گیری محصول",capTitle:"آفرینش باید\nطبیعی‌تر باشد.",capIntro:"هدف فقط ساخت مدل سه‌بعدی نیست؛ هدف این است که فاصله میان یک ایده و رسیدن به نقطه شروعی کاربردی در فضای سه‌بعدی کمتر شود.",
-    capOneTitle:"با زبان شروع کن",capOneText:"چیزی را که تصور می‌کنی با واژه‌هایی روشن و ساختارمند توصیف کن. تجربه مطلوب از ایده تو آغاز می‌شود، نه از یک صفحه خالی.",
-    capTwoTitle:"سه‌بعدی فکر کن",capTwoText:"شکل، تناسب و روابط فضایی را با زبان بصری‌ای بررسی کن که بر پایه سه بُعد طراحی شده است.",
-    capThreeTitle:"برای اصلاح آزادی داشته باش",capThreeText:"هدف، کنترل خلاقانه و کاربردی است؛ فرمی آغازین که بتوان آن را بررسی، تنظیم و توسعه داد.",
-    processKicker:"روند کاری موردنظر",processTitle:"مسیر ساده‌ای\nاز فکر تا فرم.",processIntro:"این تجربه‌ای است که POITX 3D برای رسیدن به آن طراحی می‌شود. فضای کاری سه‌بعدی تعاملی هنوز در دست توسعه است.",
-    stepOneTitle:"توصیف",stepOneText:"ایده را به واژه تبدیل کن. هدف، تناسبات و جزئیات مهم را مشخص کن.",
-    stepTwoTitle:"شکل‌دهی",stepTwoText:"خواسته را به یک جهت بصری و ساختار سه‌بعدی روشن تبدیل کن.",
-    stepThreeTitle:"اصلاح",stepThreeText:"نتیجه را بررسی کن، بخش‌های مهم را تنظیم کن و طراحی را توسعه بده.",
-    closingKicker:"بُعد بعدی با یک ایده آغاز می‌شود",closingTitle:"تصورش کن.\nبه آن فرم بده.",
-    closingText:"POITX 3D در حال توسعه است. با شکل‌گیری پایه‌های این فضای خلاقانه، مسیر پروژه را دنبال کن.",
-    closingButton:"ثبت‌نام",footerNote:"بُعد تازه‌ای از آفرینش."
+    skip:"رفتن به محتوای اصلی",navProduct:"محصول",navMethod:"روش کار",account:"حساب کاربری",
+    eyebrow:"POITX / طراحی مولد",status:"در حال توسعه",heroOne:"ایده‌ها",heroTwo:"بُعد دارند.",
+    heroDescription:"محیطی برای طراحی سه‌بعدی مبتنی بر پرامپت که با هدف تبدیل خواسته‌های ساختارمند به هندسه‌ای قابل ویرایش در حال توسعه است.",
+    heroAction:"ایجاد حساب کاربری",heroSecondary:"آشنایی با روش کار",heroFootnote:"از زبان تا هندسه",
+    visualLabel:"مطالعه فرم",visualCaption:"نشانی بر پایه فرم",
+    principleOne:"ورودی ساختارمند",principleTwo:"خروجی قابل ویرایش",principleThree:"اصلاح دقیق",
+    productKicker:"محصول",productTitle:"فاصله کمتر<br>میان ایده و فرم.",
+    productDescription:"POITX 3D بر پایه این ایده شکل می‌گیرد که توصیف دقیق خواسته باید نقطه شروعی معنادار برای ساخت آن باشد. هدف پنهان‌کردن هندسه نیست؛ هدف، مستقیم‌تر کردن مسیر رسیدن به آن است.",
+    specInput:"ورودی",specInputValue:"توصیف ساختارمند",specProcess:"پردازش",specProcessValue:"خواسته ← هندسه",specOutput:"خروجی",specOutputValue:"فرم سه‌بعدی قابل ویرایش",
+    methodKicker:"روش کار",methodTitle:"مسیر منظم<br>از پرامپت تا مدل.",methodDescription:"سه مرحله سنجیده؛ هر مرحله ابهام را پیش از ورود به مرحله بعد کاهش می‌دهد.",
+    stepOneTitle:"تعیین مشخصات",stepOneText:"هدف، ابعاد، محدودیت‌ها و جزئیاتی را تعیین کن که نتیجه را شکل می‌دهند.",
+    stepTwoTitle:"ساخت",stepTwoText:"توصیف را به ساختاری فضایی و منسجم تبدیل کن، نه حدسی مبهم از ظاهر مدل.",
+    stepThreeTitle:"اصلاح",stepThreeText:"هندسه را بررسی کن، پارامترها را تنظیم کن و مدل را با تکرارهای حساب‌شده توسعه بده.",
+    closingKicker:"بُعد بعدی از اینجا آغاز می‌شود",closingTitle:"شفاف فکر کن.<br>دقیق بساز.",
+    closingDescription:"فضای کاری POITX 3D در حال توسعه است. با ایجاد حساب کاربری، جایگاهت را در محصول ایجاد کن.",
+    closingAction:"ورود به POITX",footerNote:"ایده‌ها بُعد دارند."
   }
 };
 
 const root = document.documentElement;
 const languageButton = document.querySelector<HTMLButtonElement>("#language-toggle");
+const themeButton = document.querySelector<HTMLButtonElement>("#theme-toggle");
 const menuButton = document.querySelector<HTMLButtonElement>("#menu-toggle");
 const nav = document.querySelector<HTMLElement>("#site-nav");
-const stage = document.querySelector<HTMLElement>("#visual-stage");
-const prompt = document.querySelector<HTMLElement>("#demo-prompt");
-const controls = document.querySelector<HTMLElement>("#preview-controls");
 const year = document.querySelector<HTMLElement>("#year");
+let locale: Locale = "en";
 
-let locale: Locale = navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en";
-
+function safeRead(key: string): string | null {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function safeWrite(key: string, value: string): void {
+  try { localStorage.setItem(key, value); } catch { /* Storage may be unavailable. */ }
+}
 function applyLocale(next: Locale): void {
   locale = next;
   root.lang = locale;
   root.dir = locale === "fa" ? "rtl" : "ltr";
-  document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
-    const key = element.dataset.i18n ?? "";
-    const value = strings[locale][key];
-    if (value) element.textContent = value.replace(/\\n/g, "\n");
-  });
-  document.querySelectorAll<HTMLElement>("[data-i18n-placeholder]").forEach((element) => {
-    const key = element.dataset.i18nPlaceholder ?? "";
-    if (strings[locale][key]) element.setAttribute("placeholder", strings[locale][key]);
+  document.querySelectorAll<HTMLElement>("[data-copy]").forEach((element) => {
+    const key = element.dataset.copy || "";
+    const value = copy[locale][key];
+    if (value !== undefined) element.innerHTML = value.replace(/\n/g, "<br>");
   });
   if (languageButton) {
     languageButton.textContent = locale === "fa" ? "EN" : "فا";
     languageButton.setAttribute("aria-label", locale === "fa" ? "Switch to English" : "تغییر زبان به انگلیسی");
   }
-  updatePrompt((stage?.dataset.scene as Scene) || "object");
+  safeWrite("poitx-locale", locale);
 }
-
-function updatePrompt(scene: Scene): void {
-  if (prompt) prompt.textContent = strings[locale][scene === "object" ? "promptObject" : scene === "architecture" ? "promptArchitecture" : "promptProduct"];
+function applyTheme(theme: Theme): void {
+  root.dataset.theme = theme;
+  if (themeButton) {
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    themeButton.title = theme === "dark" ? "Light theme" : "Dark theme";
+  }
+  safeWrite("poitx-theme", theme);
 }
+const savedLocale = safeRead("poitx-locale");
+const browserLocale = navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en";
+applyLocale(savedLocale === "fa" || savedLocale === "en" ? savedLocale : browserLocale);
+applyTheme(safeRead("poitx-theme") === "light" ? "light" : "dark");
 
 languageButton?.addEventListener("click", () => applyLocale(locale === "en" ? "fa" : "en"));
-
+themeButton?.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark"));
 menuButton?.addEventListener("click", () => {
-  const isOpen = nav?.classList.toggle("is-open") ?? false;
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? (locale === "fa" ? "بستن منو" : "Close menu") : (locale === "fa" ? "بازکردن منو" : "Open menu"));
+  const open = nav?.classList.toggle("is-open") ?? false;
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? (locale === "fa" ? "بستن منو" : "Close menu") : (locale === "fa" ? "بازکردن منو" : "Open menu"));
 });
-
 nav?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
   link.addEventListener("click", () => {
     nav.classList.remove("is-open");
     menuButton?.setAttribute("aria-expanded", "false");
   });
 });
-
-controls?.querySelectorAll<HTMLButtonElement>("[data-scene-choice]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const scene = button.dataset.sceneChoice as Scene;
-    if (!scene || !stage) return;
-    stage.dataset.scene = scene;
-    controls.querySelectorAll<HTMLButtonElement>("[data-scene-choice]").forEach((option) => {
-      const selected = option === button;
-      option.classList.toggle("is-selected", selected);
-      option.setAttribute("aria-pressed", String(selected));
-    });
-    updatePrompt(scene);
-  });
-});
-
 if (year) year.textContent = String(new Date().getFullYear());
 
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -124,8 +109,4 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     });
   }, { threshold: 0.12 });
   document.querySelectorAll<HTMLElement>(".reveal").forEach((element) => observer.observe(element));
-} else {
-  document.querySelectorAll<HTMLElement>(".reveal").forEach((element) => element.classList.add("is-visible"));
 }
-
-applyLocale(locale);

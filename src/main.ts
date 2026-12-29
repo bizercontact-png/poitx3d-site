@@ -39,11 +39,11 @@ const signoutButton = $("#signout-button") as HTMLButtonElement;
 
 const localeStrings: Record<Locale, Record<string, string>> = {
   en: {
-    kicker: "A NEW DIMENSION OF DESIGN",
-    brandTitleOne: "Think beyond",
-    brandTitleTwo: "the ordinary.",
-    brandDescription: "A more considered way to turn ideas into precise, editable three-dimensional forms.",
-    brandFooter: "SHAPING WHAT COMES NEXT",
+    kicker: "POITX / GENERATIVE DESIGN",
+    brandTitleOne: "Ideas have",
+    brandTitleTwo: "dimensions.",
+    brandDescription: "A prompt-led 3D design environment in development — built to translate structured intent into editable geometry.",
+    brandFooter: "FROM LANGUAGE TO GEOMETRY",
     authEyebrow: "YOUR CREATIVE WORKSPACE",
     signInTitle: "Welcome back.",
     signInDescription: "Sign in to continue to your POITX 3D workspace.",
@@ -482,7 +482,7 @@ async function boot(): Promise<void> {
 
   try {
     const savedTheme = localStorage.getItem("poitx-theme");
-    setTheme(savedTheme === "dark" ? "dark" : "light");
+    setTheme(savedTheme === "light" ? "light" : "dark");
   } catch {
     setTheme("light");
   }

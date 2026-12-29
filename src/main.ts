@@ -1,23 +1,6 @@
 import "./style.css";
-import { FirebaseError } from "firebase/app";
-import {
-  browserLocalPersistence,
-  createUserWithEmailAndPassword,
-  getRedirectResult,
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  reload,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  setPersistence,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signInWithRedirect,
-  signOut,
-  updateProfile,
-  type User
-} from "firebase/auth";
-import { auth, firebaseConfigured } from "./firebase";
+import { type User } from "@supabase/supabase-js";
+import { supabase, supabaseConfigured } from "./supabase";
 
 type Mode = "signin" | "signup";
 type Locale = "en" | "fa";
@@ -53,6 +36,7 @@ const configNotice = $("#config-notice");
 const resendButton = $("#resend-button") as HTMLButtonElement;
 const refreshButton = $("#refresh-button") as HTMLButtonElement;
 const signoutButton = $("#signout-button") as HTMLButtonElement;
+
 const localeStrings: Record<Locale, Record<string, string>> = {
   en: {
     kicker: "A NEW DIMENSION OF DESIGN",
@@ -65,9 +49,11 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     signInDescription: "Sign in to continue to your POITX 3D workspace.",
     createTitle: "Create your account.",
     createDescription: "Set up your POITX 3D identity to get started.",
+    recoveryTitle: "Choose a new password.",
+    recoveryDescription: "Enter and confirm your new password to secure your account.",
     signInTab: "Sign in",
     createTab: "Create account",
-    configNotice: "Authentication is not connected yet. Add the Firebase web app settings to enable account access.",
+    configNotice: "Authentication is not connected yet. Check the Supabase project settings.",
     continueGoogle: "Continue with Google",
     orEmail: "OR CONTINUE WITH EMAIL",
     nameLabel: "Your name",
@@ -79,7 +65,8 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     confirmLabel: "Confirm password",
     signInButton: "Sign in",
     createButton: "Create account",
-    authFootnote: "Your password is handled by Firebase Authentication and is never stored in POITX 3D.",
+    updatePasswordButton: "Update password",
+    authFootnote: "Your password is handled securely by Supabase Authentication and is never stored in POITX 3D.",
     accountStatus: "ACCOUNT STATUS",
     signedInTitle: "You're signed in.",
     signedInDescription: "Your POITX 3D identity is ready.",
@@ -94,12 +81,12 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     emailRequired: "Enter a valid email address.",
     passwordRequired: "Your password must contain at least 8 characters.",
     passwordMismatch: "The passwords do not match.",
-    accountCreated: "Account created. Check your inbox for the verification link.",
-    verificationSent: "Verification email sent.",
-    verificationResent: "A new verification email has been sent.",
+    accountCreated: "Your account request was accepted. Check your inbox for the verification link.",
+    verificationResent: "A new verification email has been requested.",
     verificationStillPending: "Your email is not verified yet. Open the link in your inbox, then try again.",
     emailVerified: "Email verified. Your account is ready.",
-    resetSent: "Password reset instructions have been sent to your email.",
+    passwordUpdated: "Your password has been updated. You can now sign in with it.",
+    resetSent: "Password reset instructions have been requested. Check your email.",
     enterEmailFirst: "Enter your email address first.",
     signedOut: "You have been signed out.",
     unexpected: "Something went wrong. Please try again.",
@@ -111,16 +98,14 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     networkError: "Network connection failed. Check your connection and retry.",
     popupBlocked: "The Google sign-in window was blocked. Allow pop-ups and retry.",
     popupClosed: "Google sign-in was closed before completion.",
-    unauthorizedDomain: "This domain is not authorized in Firebase Authentication yet.",
-    providerDisabled: "This sign-in method is not enabled in the Firebase project yet.",
-    accountProviderConflict: "This email is already registered with another sign-in method. Use the original method.",
-    operationNotAllowed: "This sign-in method is not enabled in Firebase Authentication.",
+    unauthorizedDomain: "This redirect URL is not allowed in Supabase Auth yet.",
+    providerDisabled: "Google sign-in is not configured in the Supabase project yet.",
     userDisabled: "This account has been disabled.",
     resetFailed: "We could not send the reset email. Check the address and try again.",
     verificationFailed: "We could not send the verification email. Try again shortly.",
     showPassword: "Show password",
     hidePassword: "Hide password",
-    configMissing: "Firebase is not configured. The page is ready, but account actions are disabled until the Firebase settings are added.",
+    configMissing: "Supabase is not configured. Account actions are disabled until its public project settings are added.",
     working: "Please wait…",
     popupFallback: "Opening Google sign-in…"
   },
@@ -135,9 +120,11 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     signInDescription: "برای ورود به فضای کاری POITX 3D وارد حساب خود شو.",
     createTitle: "حساب کاربری بساز.",
     createDescription: "برای شروع، هویت کاربری POITX 3D خودت را ایجاد کن.",
+    recoveryTitle: "گذرواژه جدید انتخاب کن.",
+    recoveryDescription: "گذرواژه جدید را وارد و تأیید کن تا حسابت امن بماند.",
     signInTab: "ورود",
     createTab: "ثبت‌نام",
-    configNotice: "احراز هویت هنوز متصل نشده است. برای فعال‌سازی حساب‌ها، تنظیمات وب Firebase باید اضافه شود.",
+    configNotice: "احراز هویت هنوز پیکربندی نشده است. تنظیمات پروژه Supabase را بررسی کن.",
     continueGoogle: "ادامه با حساب Google",
     orEmail: "یا ادامه با ایمیل",
     nameLabel: "نام شما",
@@ -149,7 +136,8 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     confirmLabel: "تکرار گذرواژه",
     signInButton: "ورود به حساب",
     createButton: "ایجاد حساب",
-    authFootnote: "گذرواژه توسط Firebase Authentication مدیریت می‌شود و در POITX 3D ذخیره نمی‌شود.",
+    updatePasswordButton: "به‌روزرسانی گذرواژه",
+    authFootnote: "گذرواژه به‌صورت امن توسط Supabase Authentication مدیریت می‌شود و در POITX 3D ذخیره نمی‌شود.",
     accountStatus: "وضعیت حساب",
     signedInTitle: "وارد حساب شدی.",
     signedInDescription: "هویت کاربری POITX 3D آماده است.",
@@ -164,12 +152,12 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     emailRequired: "یک نشانی ایمیل معتبر وارد کن.",
     passwordRequired: "گذرواژه باید حداقل 8 نویسه داشته باشد.",
     passwordMismatch: "گذرواژه‌ها با هم مطابقت ندارند.",
-    accountCreated: "حساب ساخته شد. پیوند تأیید را در ایمیلت بررسی کن.",
-    verificationSent: "ایمیل تأیید ارسال شد.",
-    verificationResent: "ایمیل تأیید دوباره ارسال شد.",
+    accountCreated: "درخواست ساخت حساب پذیرفته شد. پیوند تأیید را در ایمیلت بررسی کن.",
+    verificationResent: "درخواست ارسال دوباره ایمیل تأیید ثبت شد.",
     verificationStillPending: "ایمیل هنوز تأیید نشده است. پیوند داخل صندوق ورودی را باز کن و دوباره بررسی کن.",
     emailVerified: "ایمیل تأیید شد. حساب آماده است.",
-    resetSent: "راهنمای بازنشانی گذرواژه به ایمیلت ارسال شد.",
+    passwordUpdated: "گذرواژه به‌روزرسانی شد. اکنون می‌توانی با آن وارد شوی.",
+    resetSent: "درخواست بازیابی گذرواژه ارسال شد. ایمیلت را بررسی کن.",
     enterEmailFirst: "ابتدا نشانی ایمیل را وارد کن.",
     signedOut: "از حساب خارج شدی.",
     unexpected: "خطایی رخ داد. دوباره تلاش کن.",
@@ -181,28 +169,33 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     networkError: "اتصال شبکه برقرار نشد. اینترنت را بررسی و دوباره تلاش کن.",
     popupBlocked: "پنجره ورود Google مسدود شد. اجازه بازشدن پنجره‌ها را بده و دوباره تلاش کن.",
     popupClosed: "فرایند ورود Google پیش از تکمیل بسته شد.",
-    unauthorizedDomain: "این دامنه هنوز در Firebase Authentication مجاز نشده است.",
-    providerDisabled: "این روش ورود هنوز در پروژه Firebase فعال نشده است.",
-    accountProviderConflict: "این ایمیل با روش ورود دیگری ثبت شده است. از همان روش قبلی استفاده کن.",
-    operationNotAllowed: "این روش ورود در Firebase Authentication فعال نیست.",
+    unauthorizedDomain: "نشانی بازگشت هنوز در تنظیمات Supabase Auth مجاز نشده است.",
+    providerDisabled: "ورود با Google هنوز در پروژه Supabase پیکربندی نشده است.",
     userDisabled: "این حساب غیرفعال شده است.",
     resetFailed: "ارسال ایمیل بازیابی انجام نشد. نشانی را بررسی و دوباره تلاش کن.",
     verificationFailed: "ارسال ایمیل تأیید انجام نشد. کمی بعد دوباره تلاش کن.",
     showPassword: "نمایش گذرواژه",
     hidePassword: "پنهان‌کردن گذرواژه",
-    configMissing: "Firebase هنوز پیکربندی نشده است. ظاهر صفحه آماده است، اما تا افزودن تنظیمات Firebase عملیات حساب غیرفعال می‌ماند.",
+    configMissing: "Supabase پیکربندی نشده است. تا افزودن تنظیمات عمومی پروژه، عملیات حساب غیرفعال می‌ماند.",
     working: "لطفاً صبر کن…",
     popupFallback: "در حال بازکردن ورود Google…"
   }
 };
 
-let mode: Mode = "signup";
+let mode: Mode = "signin";
 let locale: Locale = navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en";
 let currentUser: User | null = null;
 let busy = false;
+let recoveryMode = new URLSearchParams(window.location.search).has("reset");
 
 function t(key: string): string {
   return localeStrings[locale][key] ?? localeStrings.en[key] ?? key;
+}
+
+function authRedirect(reset = false): string {
+  const url = new URL("./auth.html", window.location.href);
+  if (reset) url.searchParams.set("reset", "1");
+  return url.toString();
 }
 
 function applyLocale(nextLocale: Locale): void {
@@ -218,7 +211,7 @@ function applyLocale(nextLocale: Locale): void {
     element.placeholder = t(key);
   });
   $("#language-toggle").textContent = locale === "fa" ? "EN" : "فا";
-  $("#language-toggle").setAttribute("aria-label", locale === "fa" ? "Switch to English" : "تغییر زبان به فارسی");
+  $("#language-toggle").setAttribute("aria-label", locale === "fa" ? "Switch to English" : "تغییر زبان به انگلیسی");
   passwordToggle.setAttribute("aria-label", passwordInput.type === "password" ? t("showPassword") : t("hidePassword"));
   renderMode();
   if (currentUser) showSessionView(currentUser);
@@ -232,20 +225,20 @@ function setTheme(theme: "light" | "dark"): void {
 }
 
 function renderMode(): void {
-  const signup = mode === "signup";
-  $("#mode-signin").classList.toggle("is-active", !signup);
+  const signup = mode === "signup" && !recoveryMode;
+  $("#mode-signin").classList.toggle("is-active", !signup && !recoveryMode);
   $("#mode-signup").classList.toggle("is-active", signup);
-  $("#mode-signin").setAttribute("aria-selected", String(!signup));
+  $("#mode-signin").setAttribute("aria-selected", String(!signup && !recoveryMode));
   $("#mode-signup").setAttribute("aria-selected", String(signup));
   nameField.hidden = !signup;
-  confirmField.hidden = !signup;
-  forgotButton.hidden = signup;
+  confirmField.hidden = !signup && !recoveryMode;
+  forgotButton.hidden = signup || recoveryMode;
   nameInput.required = signup;
-  confirmInput.required = signup;
-  passwordInput.autocomplete = signup ? "new-password" : "current-password";
-  $("#form-title").textContent = t(signup ? "createTitle" : "signInTitle");
-  $("#form-description").textContent = t(signup ? "createDescription" : "signInDescription");
-  submitLabel.textContent = t(signup ? "createButton" : "signInButton");
+  confirmInput.required = signup || recoveryMode;
+  passwordInput.autocomplete = signup || recoveryMode ? "new-password" : "current-password";
+  $("#form-title").textContent = t(recoveryMode ? "recoveryTitle" : signup ? "createTitle" : "signInTitle");
+  $("#form-description").textContent = t(recoveryMode ? "recoveryDescription" : signup ? "createDescription" : "signInDescription");
+  submitLabel.textContent = t(recoveryMode ? "updatePasswordButton" : signup ? "createButton" : "signInButton");
   $("#password-hint").textContent = t("passwordHint");
   clearStatus();
 }
@@ -266,39 +259,34 @@ function setSessionStatus(message: string, kind: "success" | "error" | "info" = 
 }
 
 function errorText(error: unknown): string {
-  const code = error instanceof FirebaseError ? error.code : "";
-  const map: Record<string, string> = {
-    "auth/invalid-email": "invalidEmail",
-    "auth/invalid-credential": "invalidCredential",
-    "auth/wrong-password": "invalidCredential",
-    "auth/user-not-found": "invalidCredential",
-    "auth/email-already-in-use": "emailInUse",
-    "auth/weak-password": "weakPassword",
-    "auth/too-many-requests": "tooManyRequests",
-    "auth/network-request-failed": "networkError",
-    "auth/popup-blocked": "popupBlocked",
-    "auth/popup-closed-by-user": "popupClosed",
-    "auth/unauthorized-domain": "unauthorizedDomain",
-    "auth/operation-not-allowed": "operationNotAllowed",
-    "auth/account-exists-with-different-credential": "accountProviderConflict",
-    "auth/user-disabled": "userDisabled"
-  };
-  if (code === "auth/invalid-action-code" || code === "auth/expired-action-code") return t("verificationFailed");
-  if (code === "auth/missing-email" || code === "auth/missing-password") return t("emailRequired");
-  return map[code] ? t(map[code]) : t("unexpected");
+  const message = error instanceof Error ? error.message.toLowerCase() : "";
+  if (message.includes("already registered") || message.includes("already exists")) return t("emailInUse");
+  if (message.includes("invalid login credentials") || message.includes("invalid credentials")) return t("invalidCredential");
+  if (message.includes("password") && (message.includes("length") || message.includes("at least") || message.includes("weak"))) return t("weakPassword");
+  if (message.includes("email") && message.includes("invalid")) return t("invalidEmail");
+  if (message.includes("email not confirmed") || message.includes("not confirmed")) return t("verificationStillPending");
+  if (message.includes("rate limit") || message.includes("too many")) return t("tooManyRequests");
+  if (message.includes("provider is not enabled") || message.includes("unsupported provider")) return t("providerDisabled");
+  if (message.includes("redirect") && (message.includes("not allowed") || message.includes("allow"))) return t("unauthorizedDomain");
+  if (message.includes("network") || message.includes("fetch")) return t("networkError");
+  if (message.includes("email")) return t("verificationFailed");
+  return t("unexpected");
 }
 
 function setBusy(next: boolean): void {
   busy = next;
-  const disabled = next || !firebaseConfigured;
+  const disabled = next || !supabaseConfigured;
   googleButton.disabled = disabled;
   submitButton.disabled = disabled;
-  forgotButton.disabled = next || !firebaseConfigured;
-  $("#mode-signin").toggleAttribute("disabled", next);
-  $("#mode-signup").toggleAttribute("disabled", next);
+  forgotButton.disabled = next || !supabaseConfigured;
+  ($("#mode-signin") as HTMLButtonElement).disabled = next;
+  ($("#mode-signup") as HTMLButtonElement).disabled = next;
+  resendButton.disabled = next;
+  refreshButton.disabled = next;
+  signoutButton.disabled = next;
   submitButton.classList.toggle("is-loading", next);
   googleButton.classList.toggle("is-loading", next);
-  submitLabel.textContent = next ? t("working") : t(mode === "signup" ? "createButton" : "signInButton");
+  submitLabel.textContent = next ? t("working") : t(recoveryMode ? "updatePasswordButton" : mode === "signup" ? "createButton" : "signInButton");
 }
 
 function showAuthView(): void {
@@ -307,14 +295,25 @@ function showAuthView(): void {
   sessionView.hidden = true;
 }
 
+function isEmailVerified(user: User): boolean {
+  const profile = user as User & { email_confirmed_at?: string | null; confirmed_at?: string | null };
+  return Boolean(profile.email_confirmed_at || profile.confirmed_at);
+}
+
+function displayName(user: User): string {
+  const metadata = user.user_metadata as Record<string, unknown> | undefined;
+  const candidate = metadata?.display_name ?? metadata?.full_name ?? metadata?.name;
+  return typeof candidate === "string" && candidate.trim() ? candidate.trim() : (user.email ?? "POITX Member");
+}
+
 function showSessionView(user: User): void {
   currentUser = user;
   authView.hidden = true;
   sessionView.hidden = false;
-  $("#account-name").textContent = user.displayName || (locale === "fa" ? "عضو POITX" : "POITX Member");
-  $("#account-email").textContent = user.email || "";
-  $("#account-avatar").textContent = (user.displayName || user.email || "P").trim().charAt(0).toUpperCase();
-  const verified = user.emailVerified;
+  $("#account-name").textContent = displayName(user);
+  $("#account-email").textContent = user.email ?? "";
+  $("#account-avatar").textContent = displayName(user).trim().charAt(0).toUpperCase() || "P";
+  const verified = isEmailVerified(user);
   verificationPanel.hidden = verified;
   workspaceNote.hidden = !verified;
   sessionTitle.textContent = t(verified ? "signedInTitle" : "verifyTitle");
@@ -326,7 +325,7 @@ function showSessionView(user: User): void {
 async function submitAuth(event: SubmitEvent): Promise<void> {
   event.preventDefault();
   if (busy) return;
-  if (!firebaseConfigured || !auth) {
+  if (!supabaseConfigured) {
     setStatus(t("configMissing"), "error");
     return;
   }
@@ -345,31 +344,50 @@ async function submitAuth(event: SubmitEvent): Promise<void> {
     passwordInput.focus();
     return;
   }
+  if ((mode === "signup" || recoveryMode) && password !== confirmInput.value) {
+    setStatus(t("passwordMismatch"), "error");
+    confirmInput.focus();
+    return;
+  }
   if (mode === "signup" && !name) {
     setStatus(t("nameRequired"), "error");
     nameInput.focus();
     return;
   }
-  if (mode === "signup" && password !== confirmInput.value) {
-    setStatus(t("passwordMismatch"), "error");
-    confirmInput.focus();
-    return;
-  }
 
   setBusy(true);
   try {
-    if (mode === "signup") {
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
-      if (name) await updateProfile(credential.user, { displayName: name });
-      showSessionView(credential.user);
-      try {
-        await sendEmailVerification(credential.user);
+    if (recoveryMode) {
+      const { data, error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      recoveryMode = false;
+      mode = "signin";
+      passwordInput.value = "";
+      confirmInput.value = "";
+      renderMode();
+      showAuthView();
+      setStatus(t("passwordUpdated"), "success");
+      if (data.user) currentUser = data.user;
+    } else if (mode === "signup") {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { display_name: name, full_name: name },
+          emailRedirectTo: authRedirect()
+        }
+      });
+      if (error) throw error;
+      if (data.user) {
+        showSessionView(data.user);
         setSessionStatus(t("accountCreated"), "success");
-      } catch (verificationError) {
-        setSessionStatus(errorText(verificationError), "error");
+      } else {
+        setStatus(t("unexpected"), "error");
       }
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (data.user) showSessionView(data.user);
     }
   } catch (error) {
     setStatus(errorText(error), "error");
@@ -379,36 +397,26 @@ async function submitAuth(event: SubmitEvent): Promise<void> {
 }
 
 async function googleSignIn(): Promise<void> {
-  if (!auth || !firebaseConfigured || busy) {
+  if (!supabaseConfigured || busy) {
     setStatus(t("configMissing"), "error");
     return;
   }
   setBusy(true);
   clearStatus();
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: "select_account" });
   try {
-    await signInWithPopup(auth, provider);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: authRedirect() }
+    });
+    if (error) throw error;
   } catch (error) {
-    const code = error instanceof FirebaseError ? error.code : "";
-    if (code === "auth/popup-blocked") {
-      setStatus(t("popupFallback"), "info");
-      try {
-        await signInWithRedirect(auth, provider);
-        return;
-      } catch (redirectError) {
-        setStatus(errorText(redirectError), "error");
-      }
-    } else if (code !== "auth/popup-closed-by-user") {
-      setStatus(errorText(error), "error");
-    }
-  } finally {
+    setStatus(errorText(error), "error");
     setBusy(false);
   }
 }
 
 async function resetPassword(): Promise<void> {
-  if (!auth || busy) {
+  if (!supabaseConfigured || busy) {
     setStatus(t("configMissing"), "error");
     return;
   }
@@ -420,21 +428,27 @@ async function resetPassword(): Promise<void> {
   }
   setBusy(true);
   try {
-    await sendPasswordResetEmail(auth, email);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: authRedirect(true) });
+    if (error) throw error;
     setStatus(t("resetSent"), "success");
-  } catch {
-    setStatus(t("resetFailed"), "error");
+  } catch (error) {
+    setStatus(errorText(error), "error");
   } finally {
     setBusy(false);
   }
 }
 
 async function resendVerification(): Promise<void> {
-  const user = auth?.currentUser;
-  if (!user || busy) return;
+  const email = currentUser?.email;
+  if (!email || busy) return;
   setBusy(true);
   try {
-    await sendEmailVerification(user);
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: authRedirect() }
+    });
+    if (error) throw error;
     setSessionStatus(t("verificationResent"), "success");
   } catch (error) {
     setSessionStatus(errorText(error), "error");
@@ -444,15 +458,14 @@ async function resendVerification(): Promise<void> {
 }
 
 async function refreshVerification(): Promise<void> {
-  const user = auth?.currentUser;
-  if (!user || busy) return;
+  if (busy) return;
   setBusy(true);
   try {
-    await reload(user);
-    const freshUser = auth?.currentUser;
-    if (freshUser?.emailVerified) {
-      showSessionView(freshUser);
-      setSessionStatus(t("emailVerified"), "success");
+    const { data, error } = await supabase.auth.getUser();
+    if (error) throw error;
+    if (data.user) {
+      showSessionView(data.user);
+      setSessionStatus(isEmailVerified(data.user) ? t("emailVerified") : t("verificationStillPending"), isEmailVerified(data.user) ? "success" : "info");
     } else {
       setSessionStatus(t("verificationStillPending"), "info");
     }
@@ -474,40 +487,56 @@ async function boot(): Promise<void> {
     setTheme("light");
   }
 
-  if (!firebaseConfigured || !auth) {
+  if (!supabaseConfigured) {
     configNotice.hidden = false;
     googleButton.disabled = true;
     submitButton.disabled = true;
     forgotButton.disabled = true;
     showAuthView();
-    setStatus(t("configMissing"), "info");
+    setStatus(t("configMissing"), "error");
     return;
   }
 
-  try {
-    await setPersistence(auth, browserLocalPersistence);
-    await getRedirectResult(auth);
-  } catch (error) {
-    setStatus(errorText(error), "error");
-  }
-
-  onAuthStateChanged(auth, (user) => {
-    if (user) showSessionView(user);
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
+      mode = "signin";
+      showAuthView();
+      renderMode();
+      return;
+    }
+    if (recoveryMode) {
+      showAuthView();
+      renderMode();
+      return;
+    }
+    if (session?.user) showSessionView(session.user);
     else showAuthView();
   });
+
+  const { data, error } = await supabase.auth.getSession();
+  if (error) setStatus(error.message, "error");
+  if (recoveryMode) {
+    showAuthView();
+    renderMode();
+  } else if (data.session?.user) {
+    showSessionView(data.session.user);
+  } else {
+    showAuthView();
+  }
 }
 
-$("#mode-signin").addEventListener("click", () => { mode = "signin"; renderMode(); });
-$("#mode-signup").addEventListener("click", () => { mode = "signup"; renderMode(); });
+$("#mode-signin").addEventListener("click", () => { if (!recoveryMode) { mode = "signin"; renderMode(); } });
+$("#mode-signup").addEventListener("click", () => { if (!recoveryMode) { mode = "signup"; renderMode(); } });
 form.addEventListener("submit", (event) => { void submitAuth(event); });
 googleButton.addEventListener("click", () => { void googleSignIn(); });
 forgotButton.addEventListener("click", () => { void resetPassword(); });
 resendButton.addEventListener("click", () => { void resendVerification(); });
 refreshButton.addEventListener("click", () => { void refreshVerification(); });
 signoutButton.addEventListener("click", async () => {
-  if (!auth) return;
-  try { await signOut(auth); }
-  catch (error) { setSessionStatus(errorText(error), "error"); }
+  const { error } = await supabase.auth.signOut();
+  if (error) setSessionStatus(error.message, "error");
+  else setStatus(t("signedOut"), "success");
 });
 
 passwordToggle.addEventListener("click", () => {

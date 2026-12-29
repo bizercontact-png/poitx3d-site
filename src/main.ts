@@ -124,9 +124,9 @@ function authRedirect(reset = false): string {
 }
 
 function setTheme(): void {
-  root.dataset.theme = "dark";
+  root.dataset.theme = "light";
   const themeColor = document.querySelector<HTMLMetaElement>("meta[name='theme-color']");
-  if (themeColor) themeColor.content = "#070a09";
+  if (themeColor) themeColor.content = "#f5f5f7";
 }
 
 function renderMode(): void {

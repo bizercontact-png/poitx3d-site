@@ -110,11 +110,11 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     popupFallback: "Opening Google sign-in…"
   },
   fa: {
-    kicker: "بُعد تازه‌ای از طراحی",
-    brandTitleOne: "فراتر از",
-    brandTitleTwo: "معمول فکر کن.",
-    brandDescription: "راهی دقیق‌تر برای تبدیل ایده‌ها به فرم‌های سه‌بعدی قابل ویرایش.",
-    brandFooter: "شکل‌دادن به آینده",
+    kicker: "POITX / طراحی مولد",
+    brandTitleOne: "ایده‌ها",
+    brandTitleTwo: "بُعد دارند.",
+    brandDescription: "محیطی برای طراحی سه‌بعدی مبتنی بر پرامپت که با هدف تبدیل خواسته‌های ساختارمند به هندسه‌ای قابل ویرایش در حال توسعه است.",
+    brandFooter: "از زبان تا هندسه",
     authEyebrow: "فضای طراحی شما",
     signInTitle: "خوش برگشتی.",
     signInDescription: "برای ورود به فضای کاری POITX 3D وارد حساب خود شو.",
@@ -484,7 +484,7 @@ async function boot(): Promise<void> {
     const savedTheme = localStorage.getItem("poitx-theme");
     setTheme(savedTheme === "light" ? "light" : "dark");
   } catch {
-    setTheme("light");
+    setTheme("dark");
   }
 
   if (!supabaseConfigured) {

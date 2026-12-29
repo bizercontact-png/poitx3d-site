@@ -1,174 +1,157 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070a09" />
-  <meta name="description" content="POITX 3D — an AI-native environment for turning precise intent into editable three-dimensional geometry." />
+  <meta name="description" content="POITX 3D is an AI-native design environment for translating precise intent into editable three-dimensional geometry." />
   <meta name="color-scheme" content="dark" />
-  <title>POITX 3D — From intent to geometry</title>
+  <title>POITX 3D — Think in form</title>
   <link rel="icon" type="image/svg+xml" href="%BASE_URL%poitx-mark.svg" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page-frame" id="top">
+  <div class="site-frame" id="top">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="POITX 3D home">
+      <a class="brand-lockup" href="./" aria-label="POITX 3D home">
         <img src="%BASE_URL%poitx-mark.svg" alt="" />
-        <span>POITX<span class="brand-suffix">3D</span></span>
+        <span>POITX <small>3D</small></span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#approach">Approach</a>
+        <a href="#principles">Principles</a>
         <a href="#workflow">Workflow</a>
+        <a href="#specification">Specification</a>
       </nav>
       <div class="header-actions">
-        <span class="availability"><i></i> IN DEVELOPMENT</span>
-        <a class="header-cta" href="./auth.html">Enter POITX <span aria-hidden="true">↗</span></a>
+        <span class="header-status"><i></i> PRODUCT IN DEVELOPMENT</span>
+        <a class="header-cta" href="./auth.html">Enter workspace <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero">
-        <div class="hero-copy">
-          <div class="hero-overline"><span>01</span><span>AI-NATIVE 3D DESIGN</span><b></b><span>POITX / STUDIO</span></div>
-          <h1>From intent<br />to <em>geometry.</em></h1>
-          <p class="hero-lede">A new way to think about 3D creation. Describe what matters, define the constraints, and shape a model you can actually work with.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="./auth.html">Create your account <span aria-hidden="true">↗</span></a>
-            <a class="quiet-link" href="#approach">Discover the approach <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-foot">
-            <span class="foot-rule"></span>
-            <span>PRECISION IS A CREATIVE TOOL.</span>
-          </div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-intro">
+          <div class="hero-index"><span>POITX / 001</span><i></i><span>AI-NATIVE 3D DESIGN</span></div>
+          <h1 id="hero-title">Think in form.<br /><em>Build in dimensions.</em></h1>
+          <p class="hero-description">A different way to create in 3D. Start with intent, define what matters, and move from a clear specification to geometry you can shape.</p>
         </div>
 
-        <div class="hero-visual" aria-label="Illustrative design specification">
-          <div class="visual-topbar">
-            <span class="visual-title"><i></i> DESIGN STUDY / 001</span>
-            <span class="visual-tag">CONCEPT VIEW</span>
-          </div>
-          <div class="visual-body">
-            <div class="spec-column">
-              <div class="spec-label">INPUT / DESCRIPTION</div>
-              <p class="spec-prompt">“A minimal lounge chair with a balanced frame, softly curved back, and defined proportions.”</p>
-              <div class="spec-divider"></div>
-              <div class="spec-label">CONSTRAINTS</div>
-              <div class="spec-row"><span>FORM</span><strong>Organic / structural</strong></div>
-              <div class="spec-row"><span>AXIS</span><strong>X · Y · Z</strong></div>
-              <div class="spec-row"><span>OUTPUT</span><strong>Editable geometry</strong></div>
-            </div>
-            <div class="model-column">
-              <div class="model-coordinate coordinate-top">Y / 01</div>
-              <svg class="chair-model" viewBox="0 0 360 390" role="img" aria-label="Wireframe concept of a chair">
-                <defs>
-                  <linearGradient id="seatFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ce8d1" stop-opacity=".2"/><stop offset="1" stop-color="#6ce8d1" stop-opacity="0"/></linearGradient>
-                </defs>
-                <g fill="none" stroke="#70e7d2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M105 105 Q112 67 153 52 L258 85 Q281 95 278 128 L263 207 Q259 229 236 235 L130 200 Q108 191 105 170 Z" fill="url(#seatFill)" stroke-opacity=".92"/>
-                  <path d="M105 105 L215 139 L278 128 M215 139 L205 221 M105 170 L205 221 L263 207"/>
-                  <path d="M130 200 L117 321 M236 235 L248 345 M205 221 L197 339 M263 207 L278 314" stroke-opacity=".72"/>
-                  <path d="M117 321 L197 339 L248 345 L278 314" stroke-opacity=".5"/>
-                  <path d="M153 52 L159 27 L267 60 L258 85" stroke-opacity=".6"/>
-                  <path d="M159 27 Q169 8 189 14 L260 38 Q274 43 267 60" stroke-opacity=".7"/>
-                  <path d="M105 105 Q92 116 96 151 M278 128 Q292 148 282 177" stroke-opacity=".5"/>
-                </g>
-                <g fill="#70e7d2">
-                  <circle cx="105" cy="105" r="3"/><circle cx="278" cy="128" r="3"/><circle cx="205" cy="221" r="3"/><circle cx="117" cy="321" r="3"/><circle cx="248" cy="345" r="3"/>
-                </g>
-                <g stroke="#526963" stroke-width="1" stroke-dasharray="3 7" fill="none">
-                  <path d="M45 195 H315 M180 0 V370"/>
-                </g>
-              </svg>
-              <div class="model-coordinate coordinate-bottom">Z / 03</div>
-              <span class="model-index">FORM 001</span>
-            </div>
-          </div>
-          <div class="visual-bottombar">
-            <span>ILLUSTRATIVE SPECIFICATION</span>
-            <span>NOT A LIVE GENERATOR</span>
-          </div>
+        <div class="hero-stage" aria-label="Mathematical wireframe form study">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-topline"><span>FORM STUDY / 001</span><span>PARAMETRIC SURFACE</span></div>
+          <svg id="torus-visual" class="torus-visual" viewBox="0 0 760 520" role="img" aria-label="A three-dimensional parametric surface rendered as a wireframe">
+            <defs>
+              <radialGradient id="surfaceGlow"><stop offset="0" stop-color="#70e7d2" stop-opacity=".15"/><stop offset="1" stop-color="#70e7d2" stop-opacity="0"/></radialGradient>
+              <linearGradient id="axisFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#70e7d2" stop-opacity="0"/><stop offset=".5" stop-color="#70e7d2" stop-opacity=".38"/><stop offset="1" stop-color="#70e7d2" stop-opacity="0"/></linearGradient>
+            </defs>
+            <ellipse cx="380" cy="260" rx="270" ry="180" fill="url(#surfaceGlow)"/>
+            <g class="axis-guides" fill="none" stroke="url(#axisFade)" stroke-width="1">
+              <path d="M80 260H680"/><path d="M380 35V485"/>
+              <path d="M150 390L610 130" stroke-dasharray="3 9" opacity=".45"/>
+            </g>
+            <g id="surface-mesh" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+          </svg>
+          <div class="stage-coordinate coordinate-a"><span>X</span><b>+024.8</b></div>
+          <div class="stage-coordinate coordinate-b"><span>Y</span><b>−012.4</b></div>
+          <div class="stage-coordinate coordinate-c"><span>Z</span><b>+064.0</b></div>
+          <div class="stage-scale"><span>0</span><i></i><span>1.0</span><i></i><span>2.0</span></div>
+          <div class="stage-bottomline"><span>GEOMETRY / WIREFRAME</span><span>ILLUSTRATIVE STUDY · NOT A LIVE GENERATOR</span></div>
+        </div>
+
+        <div class="prompt-specimen">
+          <div class="specimen-label"><span class="specimen-dot"></span><span>EXAMPLE INPUT</span></div>
+          <p>“A continuous, balanced form with a controlled radius and a smooth transition across its surface.”</p>
+          <a href="./auth.html">Create your account <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
-      <div class="principle-rail" aria-label="Product principles">
-        <span>01 / SPECIFY WITH CLARITY</span><i></i>
-        <span>02 / CONSTRUCT WITH INTENT</span><i></i>
-        <span>03 / REFINE WITH CONTROL</span>
-      </div>
+      <section class="principle-rail" id="principles" aria-label="Design principles">
+        <span class="rail-heading">THE POITX METHOD</span>
+        <div><b>01</b><span>CLARITY BEFORE COMPLEXITY</span></div>
+        <div><b>02</b><span>GEOMETRY WITH INTENT</span></div>
+        <div><b>03</b><span>CONTROL THROUGH ITERATION</span></div>
+      </section>
 
-      <section class="approach-section" id="approach">
-        <div class="section-marker"><span>02</span><span>THE APPROACH</span></div>
-        <div class="approach-grid">
-          <h2>Complexity belongs<br />in the model —<br /><em>not in the way.</em></h2>
-          <div class="approach-copy">
-            <p class="approach-lead">Great tools make difficult things understandable without making them simplistic.</p>
-            <p>POITX 3D is being designed around structured intent: dimensions, relationships, materials, and constraints should be part of the design conversation from the beginning. The aim is not to replace precision with a prompt. It is to make precision easier to reach.</p>
-            <a class="inline-link" href="#workflow">How the process is designed <span aria-hidden="true">↘</span></a>
+      <section class="manifesto-section">
+        <div class="manifesto-index"><span>01</span><span>THE PREMISE</span></div>
+        <div class="manifesto-content">
+          <h2>Complexity belongs<br />in the geometry.<br /><em>Not in the way.</em></h2>
+          <div class="manifesto-aside">
+            <p class="manifesto-lead">Precision should not be the opposite of creativity.</p>
+            <p>POITX 3D is being built around a simple idea: a useful model starts with a clear definition. Dimensions, relationships, materials and constraints should be part of the creative process — not details left to guesswork.</p>
           </div>
         </div>
-        <div class="capability-rows">
-          <article class="capability-row">
-            <span class="row-index">A / INPUT</span>
-            <h3>Describe the object</h3>
-            <p>Communicate purpose, dimensions, materials, and the details that define the result.</p>
-            <span class="row-mark">↗</span>
-          </article>
-          <article class="capability-row">
-            <span class="row-index">B / STRUCTURE</span>
-            <h3>Preserve the constraints</h3>
-            <p>Keep proportions, spatial relationships, and design requirements explicit.</p>
-            <span class="row-mark">◇</span>
-          </article>
-          <article class="capability-row">
-            <span class="row-index">C / CONTROL</span>
-            <h3>Keep the model editable</h3>
-            <p>Inspect, adjust, and develop the geometry rather than settling for a static image.</p>
-            <span class="row-mark">⌁</span>
-          </article>
-        </div>
+        <div class="manifesto-rule"><span>IDEA</span><i></i><span>SPECIFICATION</span><i></i><span>GEOMETRY</span><i></i><span>CONTROL</span></div>
       </section>
 
       <section class="workflow-section" id="workflow">
         <div class="workflow-heading">
-          <div class="section-marker"><span>03</span><span>THE WORKFLOW</span></div>
-          <h2>Three stages.<br /><em>One coherent process.</em></h2>
-          <p>Each stage reduces ambiguity and makes the next decision more deliberate.</p>
+          <div class="section-marker"><span>02</span><span>THE WORKFLOW</span></div>
+          <h2>Three deliberate moves.<br /><em>One coherent model.</em></h2>
+          <p>Each stage reduces ambiguity before the next decision is made.</p>
         </div>
-        <div class="workflow-list">
-          <article class="workflow-item">
-            <span class="workflow-number">01</span>
-            <div class="workflow-name"><span>DEFINE</span><h3>Specify the intent.</h3></div>
-            <p>Set the purpose, key dimensions, constraints, and the non-negotiable details.</p>
-            <span class="workflow-arrow">↗</span>
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <div class="step-top"><span>01 / DEFINE</span><span class="step-symbol">⌘</span></div>
+            <h3>Specify<br />the intent.</h3>
+            <p>Set purpose, dimensions, materials and the constraints that determine the result.</p>
+            <div class="step-line"><i></i></div>
           </article>
-          <article class="workflow-item">
-            <span class="workflow-number">02</span>
-            <div class="workflow-name"><span>CONSTRUCT</span><h3>Build the structure.</h3></div>
-            <p>Translate the specification into a coherent spatial form with clear relationships.</p>
-            <span class="workflow-arrow">↗</span>
+          <article class="workflow-step">
+            <div class="step-top"><span>02 / CONSTRUCT</span><span class="step-symbol">◇</span></div>
+            <h3>Construct<br />the structure.</h3>
+            <p>Translate the specification into spatial relationships and consistent geometry.</p>
+            <div class="step-line"><i></i></div>
           </article>
-          <article class="workflow-item">
-            <span class="workflow-number">03</span>
-            <div class="workflow-name"><span>REFINE</span><h3>Control the result.</h3></div>
-            <p>Review the geometry, change parameters, and iterate toward the intended design.</p>
-            <span class="workflow-arrow">↗</span>
+          <article class="workflow-step">
+            <div class="step-top"><span>03 / REFINE</span><span class="step-symbol">↗</span></div>
+            <h3>Refine<br />with control.</h3>
+            <p>Inspect the model, adjust its parameters and develop the form through iteration.</p>
+            <div class="step-line"><i></i></div>
           </article>
+        </div>
+      </section>
+
+      <section class="specification-section" id="specification">
+        <div class="specification-head">
+          <div class="section-marker"><span>03</span><span>FROM PROMPT TO SPECIFICATION</span></div>
+          <h2>A better prompt<br />is a <em>better definition.</em></h2>
+          <p>Natural language is the starting point. Structured constraints make the result precise.</p>
+        </div>
+        <div class="specification-board" aria-label="Illustrative design specification">
+          <div class="board-header"><span>POITX / DESIGN PARAMETERS</span><span>OBJECT 001 <i></i></span></div>
+          <div class="board-body">
+            <div class="board-main">
+              <span class="board-kicker">DESIGN INTENT</span>
+              <p>Produce a continuous surface with controlled curvature and balanced proportions.</p>
+              <div class="parameter-list">
+                <div><span>FORM</span><strong>Continuous surface</strong></div>
+                <div><span>TOPOLOGY</span><strong>Closed / manifold target</strong></div>
+                <div><span>CURVATURE</span><strong>Controlled transition</strong></div>
+                <div><span>OUTPUT</span><strong>Editable geometry</strong></div>
+              </div>
+            </div>
+            <div class="board-visual">
+              <div class="board-orbit orbit-one"></div><div class="board-orbit orbit-two"></div>
+              <img src="%BASE_URL%poitx-mark.svg" alt="" />
+              <span class="board-axis axis-x">X</span><span class="board-axis axis-y">Y</span><span class="board-axis axis-z">Z</span>
+            </div>
+          </div>
+          <div class="board-footer"><span>INPUT / NATURAL LANGUAGE</span><span>PROCESS / STRUCTURED CONSTRAINTS</span><span>OUTPUT / MODEL</span></div>
         </div>
       </section>
 
       <section class="closing-section">
         <div class="closing-mark"><img src="%BASE_URL%poitx-mark.svg" alt="" /></div>
-        <p class="closing-kicker">THE NEXT DIMENSION STARTS WITH A CLEAR IDEA</p>
+        <p>THE NEXT DIMENSION STARTS WITH A CLEAR IDEA</p>
         <h2>Think precisely.<br /><em>Create deliberately.</em></h2>
-        <p class="closing-copy">The POITX 3D workspace is in development. Create an account to establish your place in the product.</p>
         <a class="button button-primary" href="./auth.html">Enter POITX <span aria-hidden="true">↗</span></a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="./" aria-label="POITX 3D home"><img src="%BASE_URL%poitx-mark.svg" alt="" /><span>POITX<span class="brand-suffix">3D</span></span></a>
+      <a class="brand-lockup footer-brand" href="./" aria-label="POITX 3D home"><img src="%BASE_URL%poitx-mark.svg" alt="" /><span>POITX <small>3D</small></span></a>
       <span class="footer-note">AN EXERCISE IN PRECISION.</span>
       <span class="footer-copy">© <span id="year"></span> POITX 3D</span>
       <a class="back-top" href="#top" aria-label="Back to top">↑</a>

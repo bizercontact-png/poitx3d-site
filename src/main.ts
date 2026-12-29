@@ -3,7 +3,6 @@ import { type User } from "@supabase/supabase-js";
 import { supabase, supabaseConfigured } from "./supabase";
 
 type Mode = "signin" | "signup";
-type Locale = "en" | "fa";
 
 const $ = <T extends HTMLElement>(selector: string): T => {
   const element = document.querySelector<T>(selector);
@@ -37,7 +36,7 @@ const resendButton = $("#resend-button") as HTMLButtonElement;
 const refreshButton = $("#refresh-button") as HTMLButtonElement;
 const signoutButton = $("#signout-button") as HTMLButtonElement;
 
-const localeStrings: Record<Locale, Record<string, string>> = {
+const messages: Record<string, string> = {
   en: {
     kicker: "POITX / GENERATIVE DESIGN",
     brandTitleOne: "Ideas have",
@@ -108,88 +107,16 @@ const localeStrings: Record<Locale, Record<string, string>> = {
     configMissing: "Supabase is not configured. Account actions are disabled until its public project settings are added.",
     working: "Please wait…",
     popupFallback: "Opening Google sign-in…"
-  },
-  fa: {
-    kicker: "POITX / طراحی مولد",
-    brandTitleOne: "ایده‌ها",
-    brandTitleTwo: "بُعد دارند.",
-    brandDescription: "محیطی برای طراحی سه‌بعدی مبتنی بر پرامپت که با هدف تبدیل خواسته‌های ساختارمند به هندسه‌ای قابل ویرایش در حال توسعه است.",
-    brandFooter: "از زبان تا هندسه",
-    authEyebrow: "فضای طراحی شما",
-    signInTitle: "خوش برگشتی.",
-    signInDescription: "برای ورود به فضای کاری POITX 3D وارد حساب خود شو.",
-    createTitle: "حساب کاربری بساز.",
-    createDescription: "برای شروع، هویت کاربری POITX 3D خودت را ایجاد کن.",
-    recoveryTitle: "گذرواژه جدید انتخاب کن.",
-    recoveryDescription: "گذرواژه جدید را وارد و تأیید کن تا حسابت امن بماند.",
-    signInTab: "ورود",
-    createTab: "ثبت‌نام",
-    configNotice: "احراز هویت هنوز پیکربندی نشده است. تنظیمات پروژه Supabase را بررسی کن.",
-    continueGoogle: "ادامه با حساب Google",
-    orEmail: "یا ادامه با ایمیل",
-    nameLabel: "نام شما",
-    namePlaceholder: "نام و نام خانوادگی",
-    emailLabel: "نشانی ایمیل",
-    passwordLabel: "گذرواژه",
-    forgotPassword: "گذرواژه را فراموش کرده‌اید؟",
-    passwordHint: "حداقل 8 نویسه وارد کن.",
-    confirmLabel: "تکرار گذرواژه",
-    signInButton: "ورود به حساب",
-    createButton: "ایجاد حساب",
-    updatePasswordButton: "به‌روزرسانی گذرواژه",
-    authFootnote: "گذرواژه به‌صورت امن توسط Supabase Authentication مدیریت می‌شود و در POITX 3D ذخیره نمی‌شود.",
-    accountStatus: "وضعیت حساب",
-    signedInTitle: "وارد حساب شدی.",
-    signedInDescription: "هویت کاربری POITX 3D آماده است.",
-    verifyTitle: "ایمیل خود را تأیید کن",
-    verifyDescription: "پیوند تأیید به صندوق ورودی ایمیلت ارسال شده است. پیش از استفاده از بخش‌های محافظت‌شده، آن را تأیید کن.",
-    resendVerification: "ارسال دوباره ایمیل تأیید",
-    refreshVerification: "ایمیلم را تأیید کرده‌ام",
-    workspaceComing: "حساب کاربری آماده است. ساخت فضای کاری سه‌بعدی، مرحله بعدی محصول است.",
-    signOut: "خروج از حساب",
-    footerSecurity: "ورود امن به حساب",
-    nameRequired: "برای ادامه نامت را وارد کن.",
-    emailRequired: "یک نشانی ایمیل معتبر وارد کن.",
-    passwordRequired: "گذرواژه باید حداقل 8 نویسه داشته باشد.",
-    passwordMismatch: "گذرواژه‌ها با هم مطابقت ندارند.",
-    accountCreated: "درخواست ساخت حساب پذیرفته شد. پیوند تأیید را در ایمیلت بررسی کن.",
-    verificationResent: "درخواست ارسال دوباره ایمیل تأیید ثبت شد.",
-    verificationStillPending: "ایمیل هنوز تأیید نشده است. پیوند داخل صندوق ورودی را باز کن و دوباره بررسی کن.",
-    emailVerified: "ایمیل تأیید شد. حساب آماده است.",
-    passwordUpdated: "گذرواژه به‌روزرسانی شد. اکنون می‌توانی با آن وارد شوی.",
-    resetSent: "درخواست بازیابی گذرواژه ارسال شد. ایمیلت را بررسی کن.",
-    enterEmailFirst: "ابتدا نشانی ایمیل را وارد کن.",
-    signedOut: "از حساب خارج شدی.",
-    unexpected: "خطایی رخ داد. دوباره تلاش کن.",
-    invalidCredential: "ایمیل یا گذرواژه نادرست است.",
-    emailInUse: "برای این ایمیل حسابی وجود دارد. وارد شو یا گذرواژه را بازیابی کن.",
-    weakPassword: "گذرواژه‌ای قوی‌تر با حداقل 8 نویسه انتخاب کن.",
-    invalidEmail: "نشانی ایمیل معتبر وارد کن.",
-    tooManyRequests: "تلاش‌ها بیش از حد شده است. کمی بعد دوباره امتحان کن.",
-    networkError: "اتصال شبکه برقرار نشد. اینترنت را بررسی و دوباره تلاش کن.",
-    popupBlocked: "پنجره ورود Google مسدود شد. اجازه بازشدن پنجره‌ها را بده و دوباره تلاش کن.",
-    popupClosed: "فرایند ورود Google پیش از تکمیل بسته شد.",
-    unauthorizedDomain: "نشانی بازگشت هنوز در تنظیمات Supabase Auth مجاز نشده است.",
-    providerDisabled: "ورود با Google هنوز در پروژه Supabase پیکربندی نشده است.",
-    userDisabled: "این حساب غیرفعال شده است.",
-    resetFailed: "ارسال ایمیل بازیابی انجام نشد. نشانی را بررسی و دوباره تلاش کن.",
-    verificationFailed: "ارسال ایمیل تأیید انجام نشد. کمی بعد دوباره تلاش کن.",
-    showPassword: "نمایش گذرواژه",
-    hidePassword: "پنهان‌کردن گذرواژه",
-    configMissing: "Supabase پیکربندی نشده است. تا افزودن تنظیمات عمومی پروژه، عملیات حساب غیرفعال می‌ماند.",
-    working: "لطفاً صبر کن…",
-    popupFallback: "در حال بازکردن ورود Google…"
   }
 };
 
 let mode: Mode = "signup";
-let locale: Locale = navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en";
 let currentUser: User | null = null;
 let busy = false;
 let recoveryMode = new URLSearchParams(window.location.search).has("reset");
 
 function t(key: string): string {
-  return localeStrings[locale][key] ?? localeStrings.en[key] ?? key;
+  return messages[key] ?? key;
 }
 
 function authRedirect(reset = false): string {
@@ -198,30 +125,10 @@ function authRedirect(reset = false): string {
   return url.toString();
 }
 
-function applyLocale(nextLocale: Locale): void {
-  locale = nextLocale;
-  root.lang = locale;
-  root.dir = locale === "fa" ? "rtl" : "ltr";
-  document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
-    const key = element.dataset.i18n ?? "";
-    element.textContent = t(key);
-  });
-  document.querySelectorAll<HTMLInputElement>("[data-i18n-placeholder]").forEach((element) => {
-    const key = element.dataset.i18nPlaceholder ?? "";
-    element.placeholder = t(key);
-  });
-  $("#language-toggle").textContent = locale === "fa" ? "EN" : "فا";
-  $("#language-toggle").setAttribute("aria-label", locale === "fa" ? "Switch to English" : "تغییر زبان به انگلیسی");
-  passwordToggle.setAttribute("aria-label", passwordInput.type === "password" ? t("showPassword") : t("hidePassword"));
-  renderMode();
-  if (currentUser) showSessionView(currentUser);
-}
-
-function setTheme(theme: "light" | "dark"): void {
-  root.dataset.theme = theme;
-  try { localStorage.setItem("poitx-theme", theme); } catch { /* Storage can be unavailable in private contexts. */ }
-  $("#theme-toggle").setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
-  $("meta[name='theme-color']").setAttribute("content", theme === "light" ? "#f6f8f8" : "#101719");
+function setTheme(): void {
+  root.dataset.theme = "dark";
+  const themeColor = document.querySelector<HTMLMetaElement>("meta[name='theme-color']");
+  if (themeColor) themeColor.content = "#070a09";
 }
 
 function renderMode(): void {
@@ -478,14 +385,7 @@ async function refreshVerification(): Promise<void> {
 
 async function boot(): Promise<void> {
   $("#year").textContent = String(new Date().getFullYear());
-  applyLocale(locale);
-
-  try {
-    const savedTheme = localStorage.getItem("poitx-theme");
-    setTheme(savedTheme === "light" ? "light" : "dark");
-  } catch {
-    setTheme("dark");
-  }
+  setTheme();
 
   if (!supabaseConfigured) {
     configNotice.hidden = false;
@@ -546,11 +446,5 @@ passwordToggle.addEventListener("click", () => {
   passwordToggle.setAttribute("aria-label", t(showing ? "hidePassword" : "showPassword"));
 });
 
-$("#language-toggle").addEventListener("click", () => {
-  applyLocale(locale === "en" ? "fa" : "en");
-});
-$("#theme-toggle").addEventListener("click", () => {
-  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-});
 
 void boot();

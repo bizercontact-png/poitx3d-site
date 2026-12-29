@@ -182,7 +182,7 @@ const localeStrings: Record<Locale, Record<string, string>> = {
   }
 };
 
-let mode: Mode = "signin";
+let mode: Mode = "signup";
 let locale: Locale = navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en";
 let currentUser: User | null = null;
 let busy = false;

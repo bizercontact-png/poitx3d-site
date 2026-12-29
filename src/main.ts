@@ -37,7 +37,6 @@ const refreshButton = $("#refresh-button") as HTMLButtonElement;
 const signoutButton = $("#signout-button") as HTMLButtonElement;
 
 const messages: Record<string, string> = {
-  en: {
     kicker: "POITX / GENERATIVE DESIGN",
     brandTitleOne: "Ideas have",
     brandTitleTwo: "dimensions.",
@@ -107,7 +106,6 @@ const messages: Record<string, string> = {
     configMissing: "Supabase is not configured. Account actions are disabled until its public project settings are added.",
     working: "Please wait…",
     popupFallback: "Opening Google sign-in…"
-  }
 };
 
 let mode: Mode = "signup";
